@@ -1,0 +1,10 @@
+function TaskFilter({ filter, setFilter }) {
+  return (
+    <div style={{ margin: "10px 0" }}>
+      <button onClick={() => setFilter("all")}>Tất cả</button>
+      <button onClick={() => setFilter("done")}>Đã xong</button>
+    </div>
+  );
+}
+
+export default TaskFilter;
