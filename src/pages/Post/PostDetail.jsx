@@ -5,14 +5,17 @@ import axios from "axios";
 function PostDetail() {
   const { id } = useParams();
   const [post, setPost] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     axios.get(`https://jsonplaceholder.typicode.com/posts/${id}`)
       .then(res => setPost(res.data))
-      .catch(err => console.error(err));
+      .catch(() => setPost(null))
+      .finally(() => setLoading(false));
   }, [id]);
 
-  if (!post) return <p>Đang tải...</p>;
+  if (loading) return <div className="spinner-border text-success"></div>;
+  if (!post) return <div className="alert alert-danger">Không tìm thấy bài viết</div>;
 
   return (
     <div className="card">
